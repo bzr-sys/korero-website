@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
 
@@ -8,5 +8,8 @@ export default defineConfig({
   site: "https://koreroapp.com",
   // Early access ended; Korero runs on any Bazaar org plan
   redirects: { "/early-access": "/", "/pricing": "/" },
-  integrations: [tailwind(), sitemap()],
+  integrations: [sitemap()],
+  // Astro 7 defaults to "jsx", which drops spaces between inline elements
+  compressHTML: true,
+  vite: { plugins: [tailwindcss()] },
 });

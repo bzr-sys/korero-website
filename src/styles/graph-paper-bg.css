@@ -1,8 +1,9 @@
 .graph-paper-bg {
-  --line-color: oklch(var(--b2) / 0.4);
-  --paper-color: oklch(var(--b1));
+  --line-color: color-mix(in oklab, var(--color-base-200) 40%, transparent);
+  --paper-color: var(--color-base-100);
 
-  background-image: linear-gradient(var(--line-color) 2px, transparent 2px),
+  background-image:
+    linear-gradient(var(--line-color) 2px, transparent 2px),
     linear-gradient(90deg, var(--line-color) 2px, transparent 2px),
     linear-gradient(var(--line-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--line-color) 1px, var(--paper-color) 1px);

@@ -7,7 +7,7 @@ import Hero from "./Hero.astro";
     <div class="text-3xl font-extrabold [text-wrap:balance] md:text-4xl">
       Have
       <div
-        class="inline-flex h-[calc(theme(fontSize.3xl)*theme(lineHeight.tight))] flex-col overflow-hidden md:h-[calc(theme(fontSize.4xl)*theme(lineHeight.tight))]"
+        class="inline-flex h-[calc(var(--text-3xl)*var(--leading-tight))] flex-col overflow-hidden md:h-[calc(var(--text-4xl)*var(--leading-tight))]"
       >
         <ul
           class="block animate-text-slide-reverse text-right leading-tight motion-reduce:animate-none [&_li]:block"
@@ -20,7 +20,7 @@ import Hero from "./Hero.astro";
         </ul>
       </div>
       <div
-        class="inline-flex h-[calc(theme(fontSize.3xl)*theme(lineHeight.tight))] flex-col overflow-hidden text-accent md:h-[calc(theme(fontSize.4xl)*theme(lineHeight.tight))]"
+        class="inline-flex h-[calc(var(--text-3xl)*var(--leading-tight))] flex-col overflow-hidden text-accent md:h-[calc(var(--text-4xl)*var(--leading-tight))]"
       >
         <ul
           class="block animate-text-slide text-left leading-tight motion-reduce:animate-none [&_li]:block"
