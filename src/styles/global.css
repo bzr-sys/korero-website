@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* daisyUI 4's corporate with the Korero app's colors (korero/src/assets/main.css) */
+@plugin "daisyui/theme" {
+  name: "korero";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f6f8f7;
+  --color-base-300: #e3e8e6;
+  --color-base-content: #1d2421;
+  --color-primary: #111111;
+  --color-primary-content: #ffffff;
+  --color-secondary: #80c9a3;
+  --color-secondary-content: #10291c;
+  --color-accent: #2f7a5c;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1d2421;
+  --color-neutral-content: #ffffff;
+  --color-success: #2f7a5c;
+  --color-success-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --animate-text-slide: text-slide 12.5s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+  --animate-text-slide-reverse: text-slide-reverse 12.5s
+    cubic-bezier(0.83, 0, 0.17, 1) infinite;
+
+  @keyframes text-slide {
+    0%,
+    16% {
+      transform: translateY(0%);
+    }
+    20%,
+    36% {
+      transform: translateY(-16.66%);
+    }
+    40%,
+    56% {
+      transform: translateY(-33.33%);
+    }
+    60%,
+    76% {
+      transform: translateY(-50%);
+    }
+    80%,
+    96% {
+      transform: translateY(-66.66%);
+    }
+    100% {
+      transform: translateY(-83.33%);
+    }
+  }
+  @keyframes text-slide-reverse {
+    0%,
+    20% {
+      transform: translateY(-80%);
+    }
+    25%,
+    45% {
+      transform: translateY(-60%);
+    }
+    50%,
+    70% {
+      transform: translateY(-40%);
+    }
+    75%,
+    95% {
+      transform: translateY(-20%);
+    }
+    100% {
+      transform: translateY(0%);
+    }
+  }
+}
+
+/* Tailwind 3's default border color */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* daisyUI 4's button sizes */
+.btn,
+.btn-md {
+  --size: 3rem;
+  line-height: 1em;
+}
+.btn-sm {
+  --size: 2rem;
+  --fontsize: 0.875rem;
+}
+@media (width >= 48rem) {
+  .md\:btn-lg {
+    --size: 4rem;
+    --fontsize: 1.125rem;
+    --btn-p: 1.5rem;
+  }
+}
+
+/* daisyUI 4's card padding and text sizes */
+.card {
+  --card-p: 2rem;
+  --card-fs: 1rem;
+  --cardtitle-fs: 1.25rem;
+}
+@layer components {
+  .card-title {
+    line-height: 1.75rem;
+  }
+}
+
+/* daisyUI 4's menu item spacing */
+.menu :where(li:not(.menu-title) > :not(ul, menu, details, .menu-title, .btn)) {
+  padding: 0.5rem 1rem;
+}
+.menu-sm :where(li:not(.menu-title) > :not(ul, menu, details, .menu-title)) {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
